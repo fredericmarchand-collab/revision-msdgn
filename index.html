@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révision MSDGN : les 12 thèmes</title>
-<meta name="claude:search" content="Site de révision de management et gestion pour la terminale STMG : douze modules (diagnostic, stratégie, performance, ressources humaines, mercatique, finalités, ressources, valeur ajoutée, forces et faiblesses, parties prenantes et RSE, stratégique et opérationnel, création de valeur). L'élève comprend la question, repère, trie, applique la notion, puis obtient son profil d'erreurs. Quiz interactifs.">
+<title>Révisions de première STMG : les 12 thèmes</title>
+<meta name="claude:search" content="Révisions du programme de première STMG en management, sciences de gestion et numérique : douze modules (diagnostic, stratégie, performance, ressources humaines, mercatique, finalités, ressources, valeur ajoutée, forces et faiblesses, parties prenantes et RSE, stratégique et opérationnel, création de valeur). L'élève comprend la question, repère, trie, applique la notion, puis obtient son profil d'erreurs. Quiz interactifs.">
 <style>
 /* maquette mobile, charte MSDGN : teal, bleu, vert, ambre */
 :root{--bg:#f4f7f8;--card:#fff;--ink:#17262b;--mut:#5d6f75;--line:#ccd8dc;--teal:#1F4E5A;--blue:#2E86AB;--ok:#4a7a49;--ko:#a8432f;--amb:#C9912B;--okbg:#eaf3e9;--kobg:#faece8;--sel:#e3f1f6}
@@ -20,7 +20,7 @@ h2{font-size:1.15rem;margin:6px 0}p{margin:8px 0}
 header{background:var(--teal);color:#fff}header h1{font-size:1.25rem;margin:0}header small{opacity:.85}
 #bar{display:flex;gap:6px;margin-top:10px}#bar span{flex:1;height:6px;border-radius:3px;background:#ffffff40}#bar span.on{background:#C9912B}
 </style>
-<header><div><small id="sub">MSDGN · Terminale STMG</small><h1 id="ttl">Réviser pour le bac</h1><div id="bar"><span></span><span></span><span></span><span></span></div></div></header>
+<header><div><small id="sub">Management et gestion · STMG</small><h1 id="ttl">Réviser la première</h1><div id="bar"><span></span><span></span><span></span><span></span></div></div></header>
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
 .q{border-left:5px solid var(--blue)}.doc{border-top:4px solid var(--blue)}
@@ -44,7 +44,7 @@ const app=document.getElementById('app');
 let M=null,step=0,scores=[],X={t:0,txt:''},t0=0;
 function loadX(){try{const d=JSON.parse(localStorage.getItem(M.key+'-x'));if(d&&typeof d.t==='number')return{t:d.t,txt:String(d.txt||'')}}catch(e){}return{t:0,txt:''}}
 function saveX(){try{localStorage.setItem(M.key+'-x',JSON.stringify(X))}catch(e){}}
-function bilanTexte(){const n=NAMES(),min=Math.max(1,Math.round(X.t/60));return['Bilan MSDGN : '+M.title+' ('+M.firm+')',...scores.map(([s,t],i)=>n[i]+' : '+s+' / '+t),'Durée approximative : '+(X.t?min+' min':'non mesurée'),'Ma réponse rédigée : '+(X.txt.trim()||'(aucune)'),'Où j\'ai bloqué : '].join('\n')}
+function bilanTexte(){const n=NAMES(),min=Math.max(1,Math.round(X.t/60));return['Bilan révision de première : '+M.title+' ('+M.firm+')',...scores.map(([s,t],i)=>n[i]+' : '+s+' / '+t),'Durée approximative : '+(X.t?min+' min':'non mesurée'),'Ma réponse rédigée : '+(X.txt.trim()||'(aucune)'),'Où j\'ai bloqué : '].join('\n')}
 const NAMES=()=>['Comprendre la question',"Repérer l'information","Trier l'information",M.calc?'Calculer et interpréter':'Mobiliser la notion'];
 const TIPS=['Soulignez chaque verbe et chaque élément demandé.','Gardez la question sous les yeux : « cette information y répond-elle ? »','Avant de classer, formulez la différence entre les catégories.','Revoyez la définition, puis rédigez : notion + fait + conséquence.'];
 function save(){try{localStorage.setItem(M.key,JSON.stringify(scores))}catch(e){}}
@@ -112,7 +112,7 @@ function accueil(){
  ghost('Tous les thèmes',menu);
 }
 function menu(){
- M=null;clear(0);document.getElementById('ttl').textContent='Réviser pour le bac';
+ M=null;clear(0);document.getElementById('ttl').textContent='Réviser la première';
  app.append($('h2',null,'Choisissez un thème'));
  const PARTS={0:"Comprendre l\u2019organisation",4:"Diagnostiquer et choisir",7:"Agir",9:"Mesurer les résultats"};MODULES.forEach((m,i)=>{if(PARTS[i]){const h=$('h2',null,PARTS[i]);h.style.cssText='font-size:1.05rem;margin:22px 0 8px';app.append(h)}const done=load(m.key).length,b=$('button','opt card');b.append($('strong',null,(i+1)+'. '+m.title),$('div','why',m.firm+' · '+(done===4?'✔ Terminé':done?'En cours':'À faire')));b.onclick=()=>{M=m;scores=load(m.key);X=loadX();document.getElementById('ttl').textContent=m.title;accueil()};app.append(b)});
 }

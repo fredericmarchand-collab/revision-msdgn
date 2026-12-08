@@ -1,3 +1,3 @@
-# Révision MSDGN
+# Révisions de première STMG
 
-Entraînement en ligne pour la terminale STMG : 12 thèmes.
+Management, sciences de gestion et numérique : 12 thèmes d’entraînement.
